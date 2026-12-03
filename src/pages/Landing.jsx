@@ -211,20 +211,25 @@ export default function Landing() {
           display: inline-flex;
           align-items: center;
           gap: 10px;
-          padding: 16px 30px;
+          padding: 16px 32px;
           border-radius: 18px;
-          border: 1.5px solid #f7ca79;
-          background: linear-gradient(135deg, #d89b3c 0%, #b37218 100%);
-          color: #fffdf9;
+          border: 1.5px solid #ffe6a3;
+          background: linear-gradient(135deg, #fae094 0%, #eeb549 50%, #dc9b28 100%);
+          color: #291507;
           font-size: 1.08rem;
-          font-weight: 700;
+          font-weight: 800;
+          letter-spacing: 0.01em;
           cursor: pointer;
+          box-shadow:
+            inset 0 2px 2px rgba(255, 252, 235, 0.85),
+            0 0 26px rgba(246, 188, 74, 0.78),
+            0 10px 24px rgba(186, 122, 24, 0.32);
           animation: startDayVerticalBob 2.8s ease-in-out infinite;
-          transition: filter 0.2s ease;
+          transition: filter 0.2s ease, transform 0.2s ease;
         }
 
         .em-btn-start-day:hover {
-          filter: brightness(1.06);
+          filter: brightness(1.05);
         }
 
         .em-btn-talk-ai {
