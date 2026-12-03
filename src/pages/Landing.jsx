@@ -1,240 +1,389 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, HeartHandshake, ShieldCheck, Sparkles, PhoneCall, Mic } from 'lucide-react';
+import {
+    ArrowRight,
+    Mic,
+    Sparkles,
+    HeartHandshake,
+    ShieldCheck,
+    PhoneCall,
+} from 'lucide-react';
 
 export default function Landing() {
-  const navigate = useNavigate();
+    const navigate = useNavigate();
 
-  return (
-      <div
-          style={{
-            minHeight: '100vh',
-            position: 'relative',
-            overflow: 'hidden',
-            background: 'linear-gradient(135deg, #fdf8ef 0%, #f7ead6 55%, #f3dfc1 100%)',
-            color: '#2e1d12',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-          }}
-      >
-        {/* Right-Side Image Only (Not Full Page) with Smooth Left Dissolve into Text Area */}
-        <div
-            style={{
-              position: 'absolute',
-              top: 0,
-              right: 0,
-              bottom: 0,
-              width: '56%',
-              zIndex: 0,
-              pointerEvents: 'none',
-              WebkitMaskImage:
-                  'linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 14%, rgba(0, 0, 0, 0.85) 34%, #000 55%)',
-              maskImage:
-                  'linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 14%, rgba(0, 0, 0, 0.85) 34%, #000 55%)',
-            }}
-        >
-          <img
-              src="/images/senior-woman.jpg"
-              alt="Senior smiling on phone"
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                objectPosition: '62% 20%',
-                filter: 'sepia(10%) saturate(108%) brightness(1.01)',
-              }}
-          />
-          {/* Extra Warm Golden-Cream Feather Overlay on Left Edge */}
-          <div
-              style={{
-                position: 'absolute',
-                inset: 0,
-                background:
-                    'linear-gradient(90deg, #f9eedc 0%, rgba(249, 238, 220, 0.72) 22%, rgba(249, 238, 220, 0.12) 52%, rgba(46, 29, 18, 0.14) 100%)',
-              }}
-          />
+    return (
+        <div className="em-landing-wrap">
+            <style>{`
+        .em-landing-wrap {
+          position: relative;
+          min-height: 100vh;
+          width: 100%;
+          overflow: hidden;
+          background: #fbf4e8;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          padding: 32px 6vw 42px;
+        }
+
+        /* Background senior woman photo with warm almond-latte fade on left */
+        .em-landing-bg {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(
+              90deg,
+              #fbf4e8 0%,
+              #fbf4e8 42%,
+              rgba(251, 244, 232, 0.86) 56%,
+              rgba(251, 244, 232, 0.25) 75%,
+              rgba(251, 244, 232, 0.05) 100%
+            ),
+            url('/images/senior-woman.jpg');
+          background-size: cover;
+          background-position: right center;
+          background-repeat: no-repeat;
+          z-index: 0;
+        }
+
+        .em-landing-inner {
+          position: relative;
+          z-index: 1;
+          max-width: 1240px;
+          width: 100%;
+          margin: 0 auto;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          min-height: calc(100vh - 74px);
+        }
+
+        /* Header (Left brand only, right button removed) */
+        .em-landing-header {
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+        }
+
+        .em-brand-lockup {
+          display: inline-flex;
+          align-items: center;
+          gap: 14px;
+          text-decoration: none;
+        }
+
+        .em-brand-logo {
+          width: 52px;
+          height: 52px;
+          border-radius: 16px;
+          object-fit: cover;
+          border: 2px solid rgba(201, 146, 58, 0.55);
+          box-shadow: 0 6px 18px rgba(196, 138, 44, 0.22);
+        }
+
+        .em-brand-title {
+          font-family: Georgia, 'Times New Roman', serif;
+          font-size: 1.55rem;
+          font-weight: 800;
+          color: #2c1a0e;
+          line-height: 1.1;
+        }
+
+        .em-brand-sub {
+          font-size: 0.85rem;
+          color: #7c5c3e;
+          font-weight: 500;
+          margin-top: 2px;
+        }
+
+        /* Hero Content */
+        .em-hero-content {
+          max-width: 570px;
+          margin: auto 0;
+          padding: 28px 0;
+        }
+
+        .em-hero-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: rgba(255, 252, 245, 0.94);
+          border: 1.5px solid rgba(212, 155, 62, 0.45);
+          color: #6c4619;
+          padding: 8px 18px;
+          border-radius: 999px;
+          font-size: 0.9rem;
+          font-weight: 700;
+          margin-bottom: 22px;
+          box-shadow:
+            0 0 18px rgba(224, 163, 72, 0.24),
+            0 4px 12px rgba(168, 104, 20, 0.08);
+        }
+
+        .em-hero-h1 {
+          font-family: Georgia, 'Times New Roman', serif;
+          font-size: clamp(2.8rem, 4.6vw, 4.1rem);
+          font-weight: 800;
+          color: #2b180c;
+          line-height: 1.06;
+          margin: 0 0 8px;
+          letter-spacing: -0.02em;
+        }
+
+        .em-hero-h2 {
+          font-family: Georgia, 'Times New Roman', serif;
+          font-size: clamp(1.85rem, 3vw, 2.55rem);
+          font-weight: 800;
+          color: #b87b1e;
+          line-height: 1.15;
+          margin: 0 0 18px;
+        }
+
+        .em-hero-desc {
+          font-size: 1.12rem;
+          line-height: 1.6;
+          color: #4a3321;
+          margin: 0 0 30px;
+          max-width: 500px;
+        }
+
+        /* Main Action Buttons */
+        .em-hero-actions {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 16px;
+        }
+
+        @keyframes startDayFloatAndGlow {
+          0%, 100% {
+            transform: translateY(0px) scale(1);
+            box-shadow:
+              0 0 22px rgba(226, 164, 64, 0.58),
+              0 0 42px rgba(214, 146, 42, 0.28),
+              0 10px 24px rgba(166, 102, 18, 0.32);
+          }
+          50% {
+            transform: translateY(-4px) scale(1.018);
+            box-shadow:
+              0 0 30px rgba(235, 174, 72, 0.82),
+              0 0 54px rgba(214, 146, 42, 0.42),
+              0 14px 28px rgba(166, 102, 18, 0.38);
+          }
+        }
+
+        .em-btn-start-day {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 16px 30px;
+          border-radius: 18px;
+          border: 1.5px solid #f0be6b;
+          background: linear-gradient(135deg, #d89b3c 0%, #b37218 100%);
+          color: #fffdf9;
+          font-size: 1.08rem;
+          font-weight: 700;
+          cursor: pointer;
+          animation: startDayFloatAndGlow 3.2s ease-in-out infinite;
+          transition: filter 0.2s ease;
+        }
+
+        .em-btn-start-day:hover {
+          filter: brightness(1.06);
+        }
+
+        .em-btn-talk-ai {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 16px 26px;
+          border-radius: 18px;
+          border: 1.5px solid rgba(212, 155, 62, 0.48);
+          background: rgba(255, 253, 249, 0.96);
+          color: #2e1b0f;
+          font-size: 1.05rem;
+          font-weight: 700;
+          cursor: pointer;
+          box-shadow:
+            0 0 18px rgba(224, 163, 72, 0.26),
+            0 6px 16px rgba(120, 76, 22, 0.08);
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .em-btn-talk-ai:hover {
+          transform: translateY(-2px);
+          box-shadow:
+            0 0 24px rgba(224, 163, 72, 0.42),
+            0 8px 20px rgba(120, 76, 22, 0.12);
+        }
+
+        /* Bottom 3 Connected Feature Pills with Glowing Golden Line */
+        .em-connected-bar {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 28px;
+          width: fit-content;
+          padding: 6px 0;
+        }
+
+        .em-golden-connector-line {
+          position: absolute;
+          left: 24px;
+          right: 24px;
+          top: 50%;
+          height: 2.5px;
+          transform: translateY(-50%);
+          background: linear-gradient(
+            90deg,
+            rgba(218, 158, 60, 0.35) 0%,
+            rgba(232, 172, 70, 0.95) 50%,
+            rgba(218, 158, 60, 0.35) 100%
+          );
+          box-shadow:
+            0 0 10px rgba(232, 172, 70, 0.85),
+            0 0 20px rgba(218, 158, 60, 0.5);
+          border-radius: 999px;
+          z-index: 0;
+          pointer-events: none;
+        }
+
+        .em-feature-pill {
+          position: relative;
+          z-index: 1;
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          padding: 12px 20px;
+          border-radius: 16px;
+          border: 1.5px solid rgba(214, 156, 62, 0.52);
+          background: #fffdf8;
+          color: #2d1b0e;
+          font-size: 0.95rem;
+          font-weight: 700;
+          cursor: pointer;
+          box-shadow:
+            0 0 16px rgba(224, 163, 72, 0.28),
+            0 5px 14px rgba(120, 76, 22, 0.08);
+          transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .em-feature-pill:hover {
+          transform: translateY(-2px);
+          border-color: #d69836;
+          box-shadow:
+            0 0 24px rgba(232, 172, 70, 0.48),
+            0 8px 18px rgba(120, 76, 22, 0.14);
+        }
+
+        @media (max-width: 768px) {
+          .em-landing-bg {
+            background-image:
+              linear-gradient(
+                180deg,
+                rgba(251, 244, 232, 0.94) 0%,
+                rgba(251, 244, 232, 0.92) 65%,
+                rgba(251, 244, 232, 0.78) 100%
+              ),
+              url('/images/senior-woman.jpg');
+            background-position: center bottom;
+          }
+          .em-connected-bar {
+            gap: 14px;
+          }
+          .em-golden-connector-line {
+            display: none;
+          }
+        }
+      `}</style>
+
+            <div className="em-landing-bg" aria-hidden="true" />
+
+            <div className="em-landing-inner">
+                {/* Top Left Brand Only */}
+                <header className="em-landing-header">
+                    <div className="em-brand-lockup">
+                        <img
+                            src="/images/logo.jpeg"
+                            alt="EverMate Logo"
+                            className="em-brand-logo"
+                        />
+                        <div>
+                            <div className="em-brand-title">EverMate</div>
+                            <div className="em-brand-sub">Making Every Day Easier.</div>
+                        </div>
+                    </div>
+                </header>
+
+                {/* Left Hero Section */}
+                <main className="em-hero-content">
+                    <div className="em-hero-pill">
+                        <Sparkles size={16} color="#c48322" />
+                        <span>Warm, Safe &amp; Senior-Friendly AI</span>
+                    </div>
+
+                    <h1 className="em-hero-h1">EverMate</h1>
+                    <h2 className="em-hero-h2">Making Every Day Easier.</h2>
+
+                    <p className="em-hero-desc">
+                        An AI-powered companion helping senior citizens live easier, safer, and more
+                        independent lives.
+                    </p>
+
+                    <div className="em-hero-actions">
+                        <button
+                            type="button"
+                            className="em-btn-start-day"
+                            onClick={() => navigate('/dashboard')}
+                        >
+                            <span>Start Your Day</span>
+                            <ArrowRight size={20} />
+                        </button>
+
+                        <button
+                            type="button"
+                            className="em-btn-talk-ai"
+                            onClick={() => navigate('/voice')}
+                        >
+                            <Mic size={19} color="#b87b1e" />
+                            <span>Talk to AI</span>
+                        </button>
+                    </div>
+                </main>
+
+                {/* Bottom 3 Pills Connected by Glowing Golden Line */}
+                <footer className="em-connected-bar" aria-label="Core Features">
+                    <div className="em-golden-connector-line" aria-hidden="true" />
+
+                    <button
+                        type="button"
+                        className="em-feature-pill"
+                        onClick={() => navigate('/voice')}
+                    >
+                        <HeartHandshake size={18} color="#b87b1e" />
+                        <span>Friendly AI Voice</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        className="em-feature-pill"
+                        onClick={() => navigate('/health')}
+                    >
+                        <ShieldCheck size={18} color="#b87b1e" />
+                        <span>Daily Health Care</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        className="em-feature-pill"
+                        onClick={() => navigate('/emergency')}
+                    >
+                        <PhoneCall size={18} color="#b87b1e" />
+                        <span>1-Tap Family SOS</span>
+                    </button>
+                </footer>
+            </div>
         </div>
-
-        {/* Top Navbar */}
-        <header
-            style={{
-              position: 'relative',
-              zIndex: 10,
-              maxWidth: '1320px',
-              width: '100%',
-              margin: '0 auto',
-              padding: '22px 32px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <img
-                src="/images/logo.jpeg"
-                alt="EverMate Logo"
-                style={{
-                  width: '54px',
-                  height: '54px',
-                  borderRadius: '15px',
-                  objectFit: 'cover',
-                  border: '2px solid #d4a359',
-                  boxShadow: '0 6px 18px rgba(139, 98, 57, 0.18)',
-                }}
-            />
-            <div>
-              <div className="em-serif" style={{ fontSize: '1.6rem', fontWeight: 700, color: '#3b2618' }}>
-                EverMate
-              </div>
-              <div style={{ fontSize: '0.82rem', color: '#7a5c43', fontWeight: 600 }}>
-                Making Every Day Easier.
-              </div>
-            </div>
-          </div>
-
-          <button type="button" className="em-btn-primary" onClick={() => navigate('/dashboard')}>
-            Enter EverMate <ArrowRight size={19} />
-          </button>
-        </header>
-
-        {/* Center Hero Content (Left Aligned, Smoothly Merging into Right Image) */}
-        <main
-            className="em-animate-up"
-            style={{
-              position: 'relative',
-              zIndex: 10,
-              maxWidth: '1320px',
-              width: '100%',
-              margin: '0 auto',
-              padding: '32px 32px',
-            }}
-        >
-          <div style={{ maxWidth: '580px' }}>
-            <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  background: 'rgba(255, 253, 249, 0.92)',
-                  border: '1px solid rgba(201, 148, 62, 0.35)',
-                  padding: '8px 16px',
-                  borderRadius: '999px',
-                  color: '#8c5d22',
-                  fontWeight: 700,
-                  fontSize: '0.88rem',
-                  marginBottom: '18px',
-                  boxShadow: '0 4px 14px rgba(139, 98, 57, 0.08)',
-                }}
-            >
-              <Sparkles size={15} color="#c9943e" /> Warm, Safe &amp; Senior-Friendly AI
-            </div>
-
-            <h1
-                className="em-serif"
-                style={{
-                  fontSize: 'clamp(2.8rem, 5vw, 4.3rem)',
-                  lineHeight: 1.07,
-                  margin: '0 0 16px',
-                  color: '#2e1d12',
-                }}
-            >
-              EverMate
-              <span style={{ display: 'block', color: '#b87d28', fontSize: '0.68em', marginTop: '8px' }}>
-              Making Every Day Easier.
-            </span>
-            </h1>
-
-            <p
-                style={{
-                  fontSize: '1.18rem',
-                  lineHeight: 1.65,
-                  color: '#4e3b2c',
-                  margin: '0 0 30px',
-                  maxWidth: '510px',
-                }}
-            >
-              An AI-powered companion helping senior citizens live easier, safer, and more
-              independent lives.
-            </p>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'center' }}>
-              <button type="button" className="em-btn-primary" onClick={() => navigate('/dashboard')}>
-                Start Your Day <ArrowRight size={20} />
-              </button>
-
-              <button
-                  type="button"
-                  onClick={() => navigate('/voice')}
-                  style={{
-                    background: 'rgba(255, 253, 249, 0.9)',
-                    color: '#3b2618',
-                    border: '1.5px solid rgba(184, 125, 40, 0.45)',
-                    borderRadius: '16px',
-                    padding: '15px 24px',
-                    fontSize: '1.02rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '9px',
-                  }}
-              >
-                <Mic size={19} color="#b87d28" /> Talk to AI
-              </button>
-            </div>
-          </div>
-        </main>
-
-        {/* Bottom Trust & Feature Strip */}
-        <footer
-            style={{
-              position: 'relative',
-              zIndex: 10,
-              maxWidth: '1320px',
-              width: '100%',
-              margin: '0 auto',
-              padding: '16px 32px 30px',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '20px',
-            }}
-        >
-          <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-            {[
-              { icon: HeartHandshake, label: 'Friendly AI Voice' },
-              { icon: ShieldCheck, label: 'Daily Health Care' },
-              { icon: PhoneCall, label: '1-Tap Family SOS' },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                  <div
-                      key={item.label}
-                      onClick={() => navigate('/dashboard')}
-                      style={{
-                        background: 'rgba(255, 253, 249, 0.88)',
-                        backdropFilter: 'blur(8px)',
-                        border: '1px solid rgba(201, 148, 62, 0.3)',
-                        borderRadius: '14px',
-                        padding: '11px 16px',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '10px',
-                        cursor: 'pointer',
-                        boxShadow: '0 6px 16px rgba(110, 79, 58, 0.08)',
-                      }}
-                  >
-                    <Icon size={19} color="#b87d28" />
-                    <span style={{ fontWeight: 700, fontSize: '0.92rem', color: '#3b2618' }}>
-                  {item.label}
-                </span>
-                  </div>
-              );
-            })}
-          </div>
-        </footer>
-      </div>
-  );
+    );
 }
