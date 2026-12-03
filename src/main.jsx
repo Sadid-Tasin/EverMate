@@ -1,0 +1,15 @@
+import React from 'react';
+import './styles/evermate.css';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App.jsx';
+import { SettingsProvider } from './context/SettingsContext.jsx';
+import './styles/global.css';
+
+createRoot(document.getElementById('root')).render(
+  <BrowserRouter>
+    <SettingsProvider>
+      <App />
+    </SettingsProvider>
+  </BrowserRouter>
+);
