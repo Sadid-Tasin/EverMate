@@ -23,7 +23,7 @@ export default function Landing() {
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          padding: 32px 6vw 42px;
+          padding: 30px 6vw 38px;
         }
 
         /* Background senior woman photo with warm almond-latte fade on left */
@@ -35,8 +35,8 @@ export default function Landing() {
               90deg,
               #fbf4e8 0%,
               #fbf4e8 42%,
-              rgba(251, 244, 232, 0.86) 56%,
-              rgba(251, 244, 232, 0.25) 75%,
+              rgba(251, 244, 232, 0.88) 57%,
+              rgba(251, 244, 232, 0.25) 76%,
               rgba(251, 244, 232, 0.05) 100%
             ),
             url('/images/senior-woman.jpg');
@@ -55,10 +55,10 @@ export default function Landing() {
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          min-height: calc(100vh - 74px);
+          min-height: calc(100vh - 68px);
         }
 
-        /* Header (Left brand only, right button removed) */
+        /* Header (Left brand only) */
         .em-landing-header {
           display: flex;
           align-items: center;
@@ -69,7 +69,6 @@ export default function Landing() {
           display: inline-flex;
           align-items: center;
           gap: 14px;
-          text-decoration: none;
         }
 
         .em-brand-logo {
@@ -100,7 +99,7 @@ export default function Landing() {
         .em-hero-content {
           max-width: 570px;
           margin: auto 0;
-          padding: 28px 0;
+          padding: 22px 0;
         }
 
         .em-hero-pill {
@@ -114,7 +113,7 @@ export default function Landing() {
           border-radius: 999px;
           font-size: 0.9rem;
           font-weight: 700;
-          margin-bottom: 22px;
+          margin-bottom: 20px;
           box-shadow:
             0 0 18px rgba(224, 163, 72, 0.24),
             0 4px 12px rgba(168, 104, 20, 0.08);
@@ -136,14 +135,14 @@ export default function Landing() {
           font-weight: 800;
           color: #b87b1e;
           line-height: 1.15;
-          margin: 0 0 18px;
+          margin: 0 0 16px;
         }
 
         .em-hero-desc {
           font-size: 1.12rem;
           line-height: 1.6;
           color: #4a3321;
-          margin: 0 0 30px;
+          margin: 0 0 28px;
           max-width: 500px;
         }
 
@@ -152,39 +151,75 @@ export default function Landing() {
           display: flex;
           flex-wrap: wrap;
           align-items: center;
-          gap: 16px;
+          gap: 18px;
         }
 
-        @keyframes startDayFloatAndGlow {
+        /* Wrapper with dedicated golden backlight aura behind Start Your Day */
+        .em-start-day-wrapper {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        @keyframes backGoldenPulse {
           0%, 100% {
-            transform: translateY(0px) scale(1);
-            box-shadow:
-              0 0 22px rgba(226, 164, 64, 0.58),
-              0 0 42px rgba(214, 146, 42, 0.28),
-              0 10px 24px rgba(166, 102, 18, 0.32);
+            opacity: 0.72;
+            transform: scale(0.96);
           }
           50% {
-            transform: translateY(-4px) scale(1.018);
+            opacity: 1;
+            transform: scale(1.1);
+          }
+        }
+
+        .em-start-day-wrapper::before {
+          content: '';
+          position: absolute;
+          inset: -12px -18px;
+          border-radius: 28px;
+          background: radial-gradient(
+            circle,
+            rgba(242, 180, 72, 0.75) 0%,
+            rgba(224, 152, 42, 0.38) 52%,
+            rgba(224, 152, 42, 0) 78%
+          );
+          filter: blur(12px);
+          z-index: 0;
+          pointer-events: none;
+          animation: backGoldenPulse 2.8s ease-in-out infinite;
+        }
+
+        @keyframes startDayVerticalBob {
+          0%, 100% {
+            transform: translateY(0px);
             box-shadow:
-              0 0 30px rgba(235, 174, 72, 0.82),
-              0 0 54px rgba(214, 146, 42, 0.42),
+              0 0 20px rgba(235, 172, 66, 0.65),
+              0 8px 22px rgba(166, 102, 18, 0.32);
+          }
+          50% {
+            transform: translateY(-6px);
+            box-shadow:
+              0 0 30px rgba(245, 184, 76, 0.9),
               0 14px 28px rgba(166, 102, 18, 0.38);
           }
         }
 
         .em-btn-start-day {
+          position: relative;
+          z-index: 1;
           display: inline-flex;
           align-items: center;
           gap: 10px;
           padding: 16px 30px;
           border-radius: 18px;
-          border: 1.5px solid #f0be6b;
+          border: 1.5px solid #f7ca79;
           background: linear-gradient(135deg, #d89b3c 0%, #b37218 100%);
           color: #fffdf9;
           font-size: 1.08rem;
           font-weight: 700;
           cursor: pointer;
-          animation: startDayFloatAndGlow 3.2s ease-in-out infinite;
+          animation: startDayVerticalBob 2.8s ease-in-out infinite;
           transition: filter 0.2s ease;
         }
 
@@ -193,6 +228,8 @@ export default function Landing() {
         }
 
         .em-btn-talk-ai {
+          position: relative;
+          z-index: 1;
           display: inline-flex;
           align-items: center;
           gap: 10px;
@@ -205,7 +242,7 @@ export default function Landing() {
           font-weight: 700;
           cursor: pointer;
           box-shadow:
-            0 0 18px rgba(224, 163, 72, 0.26),
+            0 0 18px rgba(224, 163, 72, 0.28),
             0 6px 16px rgba(120, 76, 22, 0.08);
           transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
@@ -213,68 +250,164 @@ export default function Landing() {
         .em-btn-talk-ai:hover {
           transform: translateY(-2px);
           box-shadow:
-            0 0 24px rgba(224, 163, 72, 0.42),
+            0 0 24px rgba(224, 163, 72, 0.46),
             0 8px 20px rgba(120, 76, 22, 0.12);
         }
 
-        /* Bottom 3 Connected Feature Pills with Glowing Golden Line */
-        .em-connected-bar {
+        /* Bottom 3 Circular Nodes with Connecting Golden Line & Flowing Light */
+        .em-nodes-track {
           position: relative;
-          display: inline-flex;
-          align-items: center;
-          flex-wrap: wrap;
-          gap: 28px;
-          width: fit-content;
-          padding: 6px 0;
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          width: 100%;
+          max-width: 660px;
+          margin-top: 12px;
         }
 
-        .em-golden-connector-line {
+        /* Horizontal Golden Track Line aligned with circle centers */
+        .em-nodes-line {
           position: absolute;
-          left: 24px;
-          right: 24px;
-          top: 50%;
+          top: 41px;
+          left: 84px;
+          right: 84px;
           height: 2.5px;
-          transform: translateY(-50%);
-          background: linear-gradient(
-            90deg,
-            rgba(218, 158, 60, 0.35) 0%,
-            rgba(232, 172, 70, 0.95) 50%,
-            rgba(218, 158, 60, 0.35) 100%
-          );
-          box-shadow:
-            0 0 10px rgba(232, 172, 70, 0.85),
-            0 0 20px rgba(218, 158, 60, 0.5);
+          background: rgba(212, 152, 56, 0.45);
+          box-shadow: 0 0 10px rgba(228, 168, 68, 0.45);
           border-radius: 999px;
+          overflow: hidden;
           z-index: 0;
           pointer-events: none;
         }
 
-        .em-feature-pill {
-          position: relative;
-          z-index: 1;
-          display: inline-flex;
-          align-items: center;
-          gap: 9px;
-          padding: 12px 20px;
-          border-radius: 16px;
-          border: 1.5px solid rgba(214, 156, 62, 0.52);
-          background: #fffdf8;
-          color: #2d1b0e;
-          font-size: 0.95rem;
-          font-weight: 700;
-          cursor: pointer;
-          box-shadow:
-            0 0 16px rgba(224, 163, 72, 0.28),
-            0 5px 14px rgba(120, 76, 22, 0.08);
-          transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        @keyframes goldenLightFlow {
+          0% {
+            transform: translateX(-100%);
+          }
+          100% {
+            transform: translateX(350%);
+          }
         }
 
-        .em-feature-pill:hover {
-          transform: translateY(-2px);
-          border-color: #d69836;
+        /* Glowing light beam flowing continuously along the line */
+        .em-nodes-line::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 34%;
+          height: 100%;
+          background: linear-gradient(
+            90deg,
+            rgba(255, 226, 150, 0) 0%,
+            #ffd479 50%,
+            #fff7dc 80%,
+            rgba(255, 226, 150, 0) 100%
+          );
           box-shadow:
-            0 0 24px rgba(232, 172, 70, 0.48),
-            0 8px 18px rgba(120, 76, 22, 0.14);
+            0 0 12px #ffcf6e,
+            0 0 22px #e59e2c;
+          border-radius: 999px;
+          animation: goldenLightFlow 2.9s linear infinite;
+        }
+
+        /* Midpoint glowing dots on the connecting line */
+        .em-line-dot {
+          position: absolute;
+          top: 41px;
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          background: #e5a132;
+          border: 2px solid #fff6e0;
+          transform: translate(-50%, -50%);
+          box-shadow:
+            0 0 10px rgba(235, 172, 64, 0.95),
+            0 0 18px rgba(218, 152, 46, 0.65);
+          z-index: 1;
+          pointer-events: none;
+        }
+
+        .em-line-dot.dot-1 {
+          left: 33.33%;
+        }
+
+        .em-line-dot.dot-2 {
+          left: 66.66%;
+        }
+
+        /* Individual Circular Step Node */
+        .em-node-btn {
+          position: relative;
+          z-index: 2;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          width: 168px;
+          background: transparent;
+          border: none;
+          padding: 0;
+          cursor: pointer;
+          text-align: center;
+        }
+
+        .em-node-circle-wrap {
+          position: relative;
+          width: 82px;
+          height: 82px;
+          margin-bottom: 16px;
+        }
+
+        .em-node-circle {
+          width: 82px;
+          height: 82px;
+          border-radius: 50%;
+          background: rgba(255, 251, 243, 0.92);
+          backdrop-filter: blur(6px);
+          border: 2px solid rgba(214, 156, 62, 0.68);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #5c3b1c;
+          box-shadow:
+            0 0 20px rgba(226, 166, 68, 0.34),
+            inset 0 0 14px rgba(235, 184, 96, 0.22);
+          transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .em-node-btn:hover .em-node-circle {
+          transform: translateY(-3px) scale(1.04);
+          border-color: #d4922a;
+          box-shadow:
+            0 0 28px rgba(238, 176, 72, 0.65),
+            inset 0 0 18px rgba(235, 184, 96, 0.32);
+        }
+
+        /* Number badge overlapping bottom of each circle */
+        .em-node-badge {
+          position: absolute;
+          bottom: -10px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 26px;
+          height: 26px;
+          border-radius: 50%;
+          background: linear-gradient(135deg, #f3be63 0%, #cf8922 100%);
+          color: #2b180c;
+          font-size: 0.82rem;
+          font-weight: 800;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border: 2px solid #fff9ee;
+          box-shadow: 0 3px 10px rgba(176, 112, 20, 0.35);
+        }
+
+        .em-node-label {
+          font-size: 0.96rem;
+          font-weight: 800;
+          color: #2d1b0e;
+          line-height: 1.25;
         }
 
         @media (max-width: 768px) {
@@ -282,18 +415,31 @@ export default function Landing() {
             background-image:
               linear-gradient(
                 180deg,
-                rgba(251, 244, 232, 0.94) 0%,
+                rgba(251, 244, 232, 0.95) 0%,
                 rgba(251, 244, 232, 0.92) 65%,
-                rgba(251, 244, 232, 0.78) 100%
+                rgba(251, 244, 232, 0.8) 100%
               ),
               url('/images/senior-woman.jpg');
             background-position: center bottom;
           }
-          .em-connected-bar {
-            gap: 14px;
+          .em-nodes-track {
+            max-width: 100%;
           }
-          .em-golden-connector-line {
-            display: none;
+          .em-node-btn {
+            width: 106px;
+          }
+          .em-node-circle-wrap,
+          .em-node-circle {
+            width: 68px;
+            height: 68px;
+          }
+          .em-nodes-line,
+          .em-line-dot {
+            top: 34px;
+          }
+          .em-nodes-line {
+            left: 53px;
+            right: 53px;
           }
         }
       `}</style>
@@ -332,14 +478,16 @@ export default function Landing() {
                     </p>
 
                     <div className="em-hero-actions">
-                        <button
-                            type="button"
-                            className="em-btn-start-day"
-                            onClick={() => navigate('/dashboard')}
-                        >
-                            <span>Start Your Day</span>
-                            <ArrowRight size={20} />
-                        </button>
+                        <div className="em-start-day-wrapper">
+                            <button
+                                type="button"
+                                className="em-btn-start-day"
+                                onClick={() => navigate('/dashboard')}
+                            >
+                                <span>Start Your Day</span>
+                                <ArrowRight size={20} />
+                            </button>
+                        </div>
 
                         <button
                             type="button"
@@ -352,35 +500,52 @@ export default function Landing() {
                     </div>
                 </main>
 
-                {/* Bottom 3 Pills Connected by Glowing Golden Line */}
-                <footer className="em-connected-bar" aria-label="Core Features">
-                    <div className="em-golden-connector-line" aria-hidden="true" />
+                {/* Bottom 3 Circular Nodes Connected by Flowing Golden Line */}
+                <footer className="em-nodes-track" aria-label="Core Features">
+                    <div className="em-nodes-line" aria-hidden="true" />
+                    <span className="em-line-dot dot-1" aria-hidden="true" />
+                    <span className="em-line-dot dot-2" aria-hidden="true" />
 
                     <button
                         type="button"
-                        className="em-feature-pill"
+                        className="em-node-btn"
                         onClick={() => navigate('/voice')}
                     >
-                        <HeartHandshake size={18} color="#b87b1e" />
-                        <span>Friendly AI Voice</span>
+                        <div className="em-node-circle-wrap">
+                            <div className="em-node-circle">
+                                <HeartHandshake size={30} strokeWidth={1.9} />
+                            </div>
+                            <span className="em-node-badge">1</span>
+                        </div>
+                        <span className="em-node-label">Friendly AI Voice</span>
                     </button>
 
                     <button
                         type="button"
-                        className="em-feature-pill"
+                        className="em-node-btn"
                         onClick={() => navigate('/health')}
                     >
-                        <ShieldCheck size={18} color="#b87b1e" />
-                        <span>Daily Health Care</span>
+                        <div className="em-node-circle-wrap">
+                            <div className="em-node-circle">
+                                <ShieldCheck size={30} strokeWidth={1.9} />
+                            </div>
+                            <span className="em-node-badge">2</span>
+                        </div>
+                        <span className="em-node-label">Daily Health Care</span>
                     </button>
 
                     <button
                         type="button"
-                        className="em-feature-pill"
+                        className="em-node-btn"
                         onClick={() => navigate('/emergency')}
                     >
-                        <PhoneCall size={18} color="#b87b1e" />
-                        <span>1-Tap Family SOS</span>
+                        <div className="em-node-circle-wrap">
+                            <div className="em-node-circle">
+                                <PhoneCall size={29} strokeWidth={1.9} />
+                            </div>
+                            <span className="em-node-badge">3</span>
+                        </div>
+                        <span className="em-node-label">1-Tap Family SOS</span>
                     </button>
                 </footer>
             </div>
